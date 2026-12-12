@@ -19,7 +19,8 @@ This is the rulebook for every issue. The daily scheduled run follows it step by
 6. **Mark one story `lead: true`**: the one with the widest impact for a Turkish reader.
 7. **Make the share images:** `NODE_PATH=$(npm root -g) node tools/og-image.js` (renders only the missing ones into `assets/og/`).
 8. **Build and check:** `LANG=C.UTF-8 bundle exec jekyll build --strict_front_matter`, then run the checks in `.github/workflows/build.yml` mentally or by pushing. Open the front page and one story to check they look right.
-9. **Open a pull request** titled `Sayı N · DD Ay YYYY` with a short Turkish summary: the headlines, one line each on why they were chosen, and anything uncertain. **Do not merge.** Ufuk reviews and merges; merging publishes.
+9. **Open a pull request** titled `Sayı N · DD Ay YYYY` with a short Turkish summary: the headlines, one line each on why they were chosen, and anything uncertain. Wait for the "Build site" check to pass (fix and push again if it fails), then **merge it yourself** with a merge commit. Merging publishes the issue; Ufuk reviews it afterwards on the live site.
+10. After merging, wait about two minutes and check that the Turkish front page and every new story URL return HTTP 200.
 
 ## Files and front matter
 
