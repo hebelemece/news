@@ -34,7 +34,7 @@ jobs:
               echo "$fm" | grep -q "^$key:" || { echo "::error file=$f::missing '$key'"; fail=1; }
             done
             cat=$(echo "$fm" | sed -n 's/^category: *//p')
-            case "$cat" in ai|tech|cars|agenda) ;; *) echo "::error file=$f::category must be ai, tech, cars or agenda"; fail=1;; esac
+            case "$cat" in ai|tech|cars|agenda|economy|security|science|games) ;; *) echo "::error file=$f::unknown category '$cat'"; fail=1;; esac
             img=$(echo "$fm" | sed -n 's/^image: *\///p')
             [ -f "$img" ] || { echo "::error file=$f::image $img not found"; fail=1; }
             n=$(echo "$fm" | grep -c '^  - name:')

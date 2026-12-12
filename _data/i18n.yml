@@ -10,13 +10,15 @@ en:
   feed_url: /feed.xml
   skip: Skip to content
   masthead: Ufuk Daily
-  tagline: Tech, AI, cars and the day's agenda. Every morning, in two languages, with sources.
-  title: Ufuk Daily — tech, AI, cars and the day's agenda
-  description: A short, sourced daily paper by Ufuk Özdemir. Technology, artificial intelligence, cars and the day's agenda, every morning in English and Turkish.
+  tagline: AI, tech, cars, economy, security, science, games and the day's agenda. Every morning, in two languages, with sources.
+  title: Ufuk Daily — a daily paper on AI, tech, cars, economy, security, science and games
+  description: A short, sourced daily paper by Ufuk Özdemir. AI, technology, cars, economy, cybersecurity, science, games and the day's agenda, every morning in English and Turkish.
   issue: No.
   today_brief: Today in brief
   front_page: Front page
   lead_kicker: Lead story
+  breaking: New development
+  updated_at: Updated
   more_today: Also in this issue
   earlier: Earlier issues
   archive: Archive
@@ -45,10 +47,14 @@ en:
   months: [January, February, March, April, May, June, July, August, September, October, November, December]
   days: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday]
   cats:
+    agenda: { name: Agenda, long: The day's agenda, url: /agenda/ }
+    economy: { name: Economy, long: Economy and money, url: /economy/ }
     ai: { name: AI, long: Artificial intelligence, url: /ai/ }
     tech: { name: Tech, long: Technology, url: /tech/ }
+    security: { name: Security, long: Cybersecurity, url: /security/ }
     cars: { name: Cars, long: Cars and mobility, url: /cars/ }
-    agenda: { name: Agenda, long: The day's agenda, url: /agenda/ }
+    science: { name: Science, long: Science and space, url: /science/ }
+    games: { name: Games, long: Video games, url: /games/ }
 
 tr:
   other: en
@@ -61,13 +67,15 @@ tr:
   feed_url: /tr/feed.xml
   skip: İçeriğe geç
   masthead: Ufuk Günlük
-  tagline: Teknoloji, yapay zekâ, otomobil ve gündem. Her sabah, iki dilde, kaynaklarıyla.
-  title: Ufuk Günlük — teknoloji, yapay zekâ, otomobil ve gündem
-  description: Ufuk Özdemir'in kısa ve kaynaklı günlük gazetesi. Teknoloji, yapay zekâ, otomobil ve gündem; her sabah Türkçe ve İngilizce.
+  tagline: Yapay zekâ, teknoloji, otomobil, ekonomi, siber güvenlik, bilim, oyun ve gündem. Her sabah, iki dilde, kaynaklarıyla.
+  title: Ufuk Günlük — yapay zekâ, teknoloji, otomobil, ekonomi, güvenlik, bilim ve oyun
+  description: Ufuk Özdemir'in kısa ve kaynaklı günlük gazetesi. Yapay zekâ, teknoloji, otomobil, ekonomi, siber güvenlik, bilim, oyun ve gündem; her sabah Türkçe ve İngilizce.
   issue: Sayı
   today_brief: Bugün kısaca
   front_page: Ön sayfa
   lead_kicker: Manşet
+  breaking: Yeni gelişme
+  updated_at: Güncellendi
   more_today: Bu sayıda ayrıca
   earlier: Önceki sayılar
   archive: Arşiv
@@ -96,7 +104,11 @@ tr:
   months: [Ocak, Şubat, Mart, Nisan, Mayıs, Haziran, Temmuz, Ağustos, Eylül, Ekim, Kasım, Aralık]
   days: [Pazar, Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi]
   cats:
+    agenda: { name: Gündem, long: Günün gündemi, url: /tr/gundem/ }
+    economy: { name: Ekonomi, long: Ekonomi ve para, url: /tr/ekonomi/ }
     ai: { name: Yapay Zekâ, long: Yapay zekâ, url: /tr/yapay-zeka/ }
     tech: { name: Teknoloji, long: Teknoloji, url: /tr/teknoloji/ }
+    security: { name: Siber Güvenlik, long: Siber güvenlik, url: /tr/siber-guvenlik/ }
     cars: { name: Otomobil, long: Otomobil ve ulaşım, url: /tr/otomobil/ }
-    agenda: { name: Gündem, long: Günün gündemi, url: /tr/gundem/ }
+    science: { name: Bilim, long: Bilim ve uzay, url: /tr/bilim/ }
+    games: { name: Oyun, long: Video oyunları, url: /tr/oyun/ }

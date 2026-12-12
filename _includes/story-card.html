@@ -1,6 +1,6 @@
 {%- assign s = include.post -%}
 <article class="story box s-{{ s.category }}">
-  <div class="band">{% include kicker.html cat=s.category %}<span class="time">{% include reading-time.html content=s.content %}</span></div>
+  <div class="band">{% include kicker.html cat=s.category %}{% if s.breaking %}<span class="flash">{{ t.breaking }}</span>{% endif %}<span class="time">{% include reading-time.html content=s.content %}</span></div>
   <h3><a href="{{ s.url }}">{{ s.title }}</a></h3>
   <p>{{ s.description }}</p>
 </article>

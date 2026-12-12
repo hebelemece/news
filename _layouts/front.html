@@ -5,7 +5,10 @@ layout: base
 {%- assign latest = lang_posts.first -%}
 {%- if latest -%}{%- assign today_key = latest.date | date: "%Y-%m-%d" -%}{%- else -%}{%- assign today_key = site.time | date: "%Y-%m-%d" -%}{%- endif -%}
 {%- assign today = "" | split: "" -%}{%- assign lead = nil -%}
-{%- for p in lang_posts -%}{%- assign k = p.date | date: "%Y-%m-%d" -%}{%- if k == today_key -%}{%- assign today = today | push: p -%}{%- if p.lead and lead == nil -%}{%- assign lead = p -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- assign hot = nil -%}
+{%- for p in lang_posts -%}{%- assign k = p.date | date: "%Y-%m-%d" -%}{%- if k == today_key -%}{%- assign today = today | push: p -%}{%- if p.lead and lead == nil -%}{%- assign lead = p -%}{%- endif -%}{%- if p.breaking and hot == nil -%}{%- assign hot = p -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- comment -%} A new development during the day takes over the lead spot. {%- endcomment -%}
+{%- if hot -%}{%- assign lead = hot -%}{%- endif -%}
 {%- if lead == nil -%}{%- assign lead = today.first -%}{%- endif -%}
 {%- comment -%} Lead story first in the brief, the rest in file order. {%- endcomment -%}
 {%- assign brief = "" | split: "" | push: lead -%}{%- for p in today -%}{%- if p.url != lead.url -%}{%- assign brief = brief | push: p -%}{%- endif -%}{%- endfor -%}
@@ -28,7 +31,7 @@ layout: base
 
   <div class="front">
     <article class="lead box s-{{ lead.category }}">
-      <p class="lead-k"><span class="stamp">{{ t.lead_kicker }}</span>{% include kicker.html cat=lead.category %}</p>
+      <p class="lead-k">{% if lead.breaking %}<span class="flash">{{ t.breaking }}</span>{% else %}<span class="stamp">{{ t.lead_kicker }}</span>{% endif %}{% include kicker.html cat=lead.category %}</p>
       <h2 class="lead-h"><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
       <p class="lead-d">{{ lead.description }}</p>
       {%- if lead.points %}

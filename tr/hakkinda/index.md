@@ -8,13 +8,13 @@ description: "Ufuk Günlük nedir, her sayı nasıl hazırlanır ve hangi kurall
 color: tech
 ---
 
-Ufuk Günlük, Ankara'da yaşayan backend geliştirici [Ufuk Özdemir](https://ufukozdemir.dev/tr/)'in küçük sabah gazetesi. Her gün dört masadan birkaç haber seçer: **Yapay Zekâ**, **Teknoloji**, **Otomobil** ve **Gündem**. Aynı haberleri Türkçe ve İngilizce yayınlar.
+Ufuk Günlük, Ankara'da yaşayan backend geliştirici [Ufuk Özdemir](https://ufukozdemir.dev/tr/)'in küçük sabah gazetesi. Her gün sekiz masanın her birinden bir haber yayınlar: **Yapay Zekâ**, **Teknoloji**, **Otomobil**, **Ekonomi**, **Siber Güvenlik**, **Bilim**, **Oyun** ve **Gündem**. Aynı haberleri Türkçe ve İngilizce yayınlar.
 
 ## Bir sayı nasıl hazırlanır
 
 1. **Seçim.** Her sabah son 24 saat taranır; okur için bir şeyi değiştiren haberler seçilir: bir karar, bir fiyat, bir kural, bir ürün. Yeniden yazılmış basın bültenleri ve tek kaynaklı söylentiler alınmaz.
 2. **Doğrulama.** Her haber en az iki bağımsız kaynağa dayanır. Birincil kaynak (şirket, düzenleyici kurum, Resmî Gazete) varsa mutlaka linklenir. Kaynaklar her haberin sonunda listelenir.
-3. **Yazım.** Taslaklar yapay zekâ araçlarının yardımıyla hazırlanır; yayına girmeden önce Ufuk tarafından okunur, düzeltilir ve onaylanır. Bu kontrol olmadan hiçbir şey otomatik yayınlanmaz.
+3. **Yazım.** Taslaklar yapay zekâ araçlarının yardımıyla hazırlanır. Sabah sayısı yayına girmeden önce Ufuk tarafından okunur, düzeltilir ve onaylanır. Gün içindeki önemli gelişmeler ise okura zamanında ulaşsın diye hemen yayınlanır ve Ufuk tarafından sonradan kontrol edilir.
 4. **Yorum.** Her haber, olanla bunun ne anlama geldiğini ayırır. "Benim yorumum" bölümü görüştür ve öyle işaretlenir.
 
 ## Kurallar

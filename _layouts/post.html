@@ -7,12 +7,13 @@ layout: base
 <div class="wrap first">
 <article class="article" lang="{{ lang }}">
   <header class="box post-head s-{{ page.category }}">
-    <p class="crumbs"><a href="{{ t.home_url }}">{{ t.front_page }}</a> / <a href="{{ c.url }}">{{ c.name }}</a></p>
+    <p class="crumbs"><a href="{{ t.home_url }}">{{ t.front_page }}</a> / <a href="{{ c.url }}">{{ c.name }}</a>{% if page.breaking %} <span class="flash">{{ t.breaking }}</span>{% endif %}</p>
     <h1>{{ page.title }}</h1>
     <p class="lede">{{ page.description }}</p>
     <p class="dateline">
       <span>{{ t.issue }} {% include issue-no.html date=day_key %}</span>
-      <time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date %}</time>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date %}{% if page.breaking %}, {{ page.date | date: "%H:%M" }}{% endif %}</time>
+      {%- if page.updated %}<span>{{ t.updated_at }}: {{ page.updated | date: "%d.%m %H:%M" }}</span>{% endif %}
       <span>{% include reading-time.html content=content %}</span>
       {%- if pair %}<a href="{{ pair.url }}" hreflang="{{ other }}" lang="{{ other }}">{{ t.read_other }} →</a>{% endif %}
     </p>

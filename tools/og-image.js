@@ -13,10 +13,10 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const COLORS = { ai: '#22d3a0', tech: '#ffd60a', cars: '#3866f0', agenda: '#ff5c8a' };
+const COLORS = { ai: '#22d3a0', tech: '#ffd60a', cars: '#3866f0', agenda: '#ff5c8a', economy: '#ff8a3d', security: '#a98bff', science: '#5ce1e6', games: '#c5f23a' };
 const NAMES = {
-  en: { ai: 'AI', tech: 'Tech', cars: 'Cars', agenda: 'Agenda', paper: 'Ufuk Daily', no: 'No.' },
-  tr: { ai: 'Yapay Zekâ', tech: 'Teknoloji', cars: 'Otomobil', agenda: 'Gündem', paper: 'Ufuk Günlük', no: 'Sayı' },
+  en: { ai: 'AI', tech: 'Tech', cars: 'Cars', agenda: 'Agenda', economy: 'Economy', security: 'Security', science: 'Science', games: 'Games', paper: 'Ufuk Daily', no: 'No.' },
+  tr: { ai: 'Yapay Zekâ', tech: 'Teknoloji', cars: 'Otomobil', agenda: 'Gündem', economy: 'Ekonomi', security: 'Siber Güvenlik', science: 'Bilim', games: 'Oyun', paper: 'Ufuk Günlük', no: 'Sayı' },
 };
 const MONTHS = {
   en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -80,7 +80,7 @@ function storyHtml(p) {
   .stamp{position:absolute;right:30px;top:20px;width:150px;height:150px;border-radius:50%;background:#ff5c8a;color:#141210;border:5px solid #141210;
     display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:6px 6px 0 #141210}
   .stamp span{font-weight:700;font-size:22px;line-height:1}.stamp b{font-family:"Archivo Black";font-size:58px;line-height:1}
-  ${p.category === 'agenda' ? '.stamp{background:#ffd60a}' : ''}
+  ${['agenda','economy','games'].includes(p.category) ? '.stamp{background:#ffd60a}' : ''}
   </style></head><body>
   <div class="card box"><div class="top"><span class="k">${esc(n[p.category])}</span><span class="paper">${esc(n.paper)}</span></div>
   <h1>${esc(p.title)}</h1><div class="foot"><span>${esc(date)}</span><span>news.ufukozdemir.dev</span></div></div>
@@ -89,20 +89,19 @@ function storyHtml(p) {
 
 function siteHtml() {
   return `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${BASE}
-  .mast{position:absolute;left:46px;top:46px;right:58px;height:330px;background:#fff;padding:40px 52px}
+  .mast{position:absolute;left:46px;top:40px;right:58px;height:300px;background:#fff;padding:34px 52px}
   .site{font-weight:700;font-size:28px;opacity:.7}
   h1{font-family:"Archivo Black";font-size:116px;line-height:.95;letter-spacing:-.03em;margin-top:22px}
   .tag{font-weight:700;font-size:30px;margin-top:22px;max-width:640px}
-  .row{position:absolute;left:46px;right:58px;bottom:58px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-  .c{height:150px;padding:22px;font-family:"Archivo Black";font-size:34px;display:flex;align-items:flex-end}
+  .row{position:absolute;left:46px;right:58px;bottom:58px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 20px}
+  .c{height:72px;padding:0 20px;font-family:"Archivo Black";font-size:28px;display:flex;align-items:center;border-radius:16px!important;box-shadow:7px 7px 0 #141210!important}
   .cal{position:absolute;right:96px;top:92px;width:200px;background:#fff;border:5px solid #141210;border-radius:16px;box-shadow:8px 8px 0 #141210;transform:rotate(4deg);text-align:center;overflow:hidden}
   .cal i{display:block;height:26px;background:#ffd60a;border-bottom:4px dashed #141210}
   .cal b{display:block;font-family:"Archivo Black";font-size:62px;line-height:1.3}.cal span{display:block;font-weight:700;font-size:24px;padding-bottom:10px}
   </style></head><body>
-  <div class="mast box"><div class="site">news.ufukozdemir.dev</div><h1>Ufuk Daily</h1><p class="tag">Tech, AI, cars and the day's agenda. In English and Turkish.</p></div>
+  <div class="mast box"><div class="site">news.ufukozdemir.dev</div><h1>Ufuk Daily</h1><p class="tag">Eight desks. Every morning. TR and EN.</p></div>
   <div class="cal"><i></i><span>TR / EN</span><b>07:00</b><span>every morning</span></div>
-  <div class="row"><div class="c box" style="background:#22d3a0">AI</div><div class="c box" style="background:#ffd60a">Tech</div>
-  <div class="c box" style="background:#3866f0;color:#fff">Cars</div><div class="c box" style="background:#ff5c8a">Agenda</div></div></body></html>`;
+  <div class="row">${['ai','tech','cars','economy','security','science','games','agenda'].map(k=>`<div class="c box" style="background:${COLORS[k]};${k==='cars'?'color:#fff':''}">${NAMES.en[k]}</div>`).join('')}</div></body></html>`;
 }
 
 async function shoot(page, html, out) {

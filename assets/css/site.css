@@ -1,7 +1,7 @@
 /* news.ufukozdemir.dev — same tokens as ufukozdemir.dev, newspaper layout. */
 :root{
   --bg:#fff8e1;--fg:#141210;--line:#141210;--card:#fff;--dot:rgba(20,18,16,.85);--ink:#141210;--muted:rgba(20,18,16,.68);
-  --y:#ffd60a;--p:#ff5c8a;--b:#3866f0;--g:#22d3a0;--o:#ff8a3d;
+  --y:#ffd60a;--p:#ff5c8a;--b:#3866f0;--g:#22d3a0;--o:#ff8a3d;--v:#a98bff;--cy:#5ce1e6;--l:#c5f23a;
   --disp:"Archivo Black","Arial Black",Impact,sans-serif;--body:"Space Grotesk",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
   color-scheme:light;
 }
@@ -25,6 +25,7 @@ main:focus{outline:none}
 
 /* Category colours: one place. Coloured surfaces always take dark ink. */
 .s-ai,.k-ai,.c-ai.on{--c:var(--g)}.s-tech,.k-tech,.c-tech.on{--c:var(--y)}.s-cars,.k-cars,.c-cars.on{--c:var(--b)}.s-agenda,.k-agenda,.c-agenda.on{--c:var(--p)}
+.s-economy,.k-economy,.c-economy.on{--c:var(--o)}.s-security,.k-security,.c-security.on{--c:var(--v)}.s-science,.k-science,.c-science.on{--c:var(--cy)}.s-games,.k-games,.c-games.on{--c:var(--l)}
 
 /* Buttons */
 .btn{display:inline-block;white-space:nowrap;padding:7px 15px;border:3px solid var(--line);border-radius:99px;text-decoration:none;font:700 15px/1.5 var(--body);background:var(--card);color:var(--fg);box-shadow:3px 3px 0 var(--line);transition:transform .12s,box-shadow .12s;cursor:pointer}
@@ -37,11 +38,11 @@ main:focus{outline:none}
 /* Top bar */
 .topbar{position:sticky;top:-8px;z-index:9}
 .topbar .wrap{padding-bottom:0}
-.bar{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 18px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 12px 10px 18px}
 .logo{font-family:var(--disp);font-size:19px;text-decoration:none;display:flex;align-items:center;gap:9px;white-space:nowrap}
 .logo .dot{width:14px;height:14px;border-radius:50%;background:var(--p);border:3px solid var(--line)}
-.cats{display:flex;gap:8px;margin-left:auto}
-.tools{display:flex;gap:6px}
+.cats{order:3;display:flex;gap:8px;width:100%;overflow-x:auto;padding:2px 4px 7px;border-top:3px solid var(--line);padding-top:10px;scrollbar-width:thin}
+.tools{display:flex;gap:6px;margin-left:auto}
 
 /* Kicker: the section a story belongs to */
 .kicker{display:inline-block;background:var(--c);color:var(--ink);border:2.5px solid var(--line);border-radius:7px;padding:0 8px;font:700 13.5px/1.6 var(--body);text-decoration:none;white-space:nowrap}
@@ -80,6 +81,9 @@ main:focus{outline:none}
 .lead-k{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .stamp{background:var(--ink);color:var(--c);border-radius:7px;padding:0 9px;font-weight:700;font-size:13.5px;line-height:1.75}
 .s-cars .stamp{background:#fff;color:var(--b)}
+.flash{display:inline-block;background:var(--card);color:var(--fg);border:2.5px solid var(--line);border-radius:7px;padding:0 9px;font-weight:700;font-size:13.5px;line-height:1.6;animation:pulse 2.4s ease-in-out 3}
+.flash::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b30;margin-right:7px;vertical-align:1px}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(255,59,48,.35)}}
 .lead .kicker{background:var(--card);color:var(--fg)}
 .lead-h{font-family:var(--disp);font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.02em;margin:18px 0 16px}
 .lead-h a{text-decoration:none}
@@ -116,6 +120,7 @@ main:focus{outline:none}
 .story p{padding:0 18px 20px;font-size:16px;color:var(--muted)}
 .story:hover{box-shadow:11px 11px 0 var(--line);transform:translate(-3px,-3px)}
 .story{transition:transform .14s,box-shadow .14s}
+.stories>.story:first-child:nth-last-child(7),.stories>.story:first-child:nth-last-child(4),.stories>.story:last-child:nth-child(7),.stories>.story:last-child:nth-child(4){grid-column:span 2}
 .stories.list{grid-template-columns:1fr;max-width:880px;margin-top:30px}
 .stories.list h3{font-size:clamp(24px,3vw,32px)}
 
@@ -210,10 +215,9 @@ main:focus{outline:none}
 
 /* ---------- Responsive ---------- */
 @media(max-width:1000px){.cats .btn{padding:6px 11px;font-size:14px}.stories{grid-template-columns:1fr 1fr}}
+.cats .btn{flex:none}
 @media(max-width:900px){
   .front{grid-template-columns:1fr}
-  .bar{flex-wrap:wrap}.cats{order:3;margin-left:0;width:100%;overflow-x:auto;padding:2px 4px 6px}
-  .tools{margin-left:auto}
   .mast{grid-template-columns:1fr auto;gap:18px}
   .m-issue{position:absolute;right:196px;top:-22px;width:76px;height:76px}.m-issue b{font-size:30px}
   .m-title{grid-column:1/2}
@@ -223,6 +227,7 @@ main:focus{outline:none}
 @media(max-width:620px){
   .wrap{padding:16px}
   .stories{grid-template-columns:1fr}
+  .stories>.story{grid-column:auto!important}
   .mast{grid-template-columns:1fr;padding:22px 20px 18px}
   .m-date{width:auto;display:grid;grid-template-columns:auto 1fr;transform:rotate(-1deg);text-align:left}
   .m-date::before{display:none}

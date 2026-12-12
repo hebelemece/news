@@ -8,13 +8,13 @@ description: "What Ufuk Daily is, how each issue is made, and the rules it keeps
 color: tech
 ---
 
-Ufuk Daily is a small morning paper by [Ufuk Özdemir](https://ufukozdemir.dev/), a backend developer in Ankara. Every day it picks a few stories from four desks: **AI**, **Tech**, **Cars** and **the Agenda**. It runs the same stories in English and Turkish.
+Ufuk Daily is a small morning paper by [Ufuk Özdemir](https://ufukozdemir.dev/), a backend developer in Ankara. Every day it runs one story from each of eight desks: **AI**, **Tech**, **Cars**, **Economy**, **Security**, **Science**, **Games** and **the Agenda**. It runs the same stories in English and Turkish.
 
 ## How an issue is made
 
 1. **Picking.** Each morning the last 24 hours are scanned for stories that change something for readers: a decision, a price, a rule, a product. Rewritten press releases and rumours with one source are left out.
 2. **Checking.** Every story rests on at least two independent sources, with the primary source (the company, the regulator, the official gazette) linked whenever there is one. Sources are listed at the end of every story.
-3. **Writing.** Drafts are prepared with the help of AI tools, then read, corrected and approved by Ufuk before they go out. Nothing is published automatically without that review.
+3. **Writing.** Drafts are prepared with the help of AI tools. The morning issue is read, corrected and approved by Ufuk before it goes out. Major developments during the day are published right away so readers get them in time, and Ufuk reviews them afterwards.
 4. **Taking a view.** Each story separates what happened from what it means. The "my take" part is opinion and is marked as such.
 
 ## Rules
