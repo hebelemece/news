@@ -1,0 +1,52 @@
+---
+layout: base
+---
+{%- include vars.html -%}
+{%- assign c = t.cats[page.category] -%}
+{%- assign day_key = page.date | date: "%Y-%m-%d" -%}
+<div class="wrap first">
+<article class="article" lang="{{ lang }}">
+  <header class="box post-head s-{{ page.category }}">
+    <p class="crumbs"><a href="{{ t.home_url }}">{{ t.front_page }}</a> / <a href="{{ c.url }}">{{ c.name }}</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="lede">{{ page.description }}</p>
+    <p class="dateline">
+      <span>{{ t.issue }} {% include issue-no.html date=day_key %}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date %}</time>
+      <span>{% include reading-time.html content=content %}</span>
+      {%- if pair %}<a href="{{ pair.url }}" hreflang="{{ other }}" lang="{{ other }}">{{ t.read_other }} →</a>{% endif %}
+    </p>
+  </header>
+
+  {%- if page.points %}
+  <section class="box points" aria-label="{{ t.key_points }}">
+    <h2>{{ t.key_points }}</h2>
+    <ul>{% for x in page.points %}<li>{{ x }}</li>{% endfor %}</ul>
+  </section>
+  {%- endif %}
+
+  <div class="prose">
+{{ content }}
+  </div>
+
+  {%- if page.sources %}
+  <section class="box sources" aria-label="{{ t.sources }}">
+    <h2>{{ t.sources }}</h2>
+    <ol>{% for s in page.sources %}<li><a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.title }}</a> <span>{{ s.name }}</span></li>{% endfor %}</ol>
+    <p class="note">{{ t.sources_note }}</p>
+  </section>
+  {%- endif %}
+
+  <footer class="post-foot">
+    {% include share.html %}
+    {% include author.html %}
+    {%- assign same = lang_posts | where_exp: "p", "p.url != page.url" -%}
+    {%- assign shown = 0 -%}
+    {%- capture more -%}{%- for p in same -%}{%- assign k = p.date | date: "%Y-%m-%d" -%}{%- if k == day_key and shown < 3 -%}{%- assign shown = shown | plus: 1 -%}{% include story-card.html post=p %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+    {%- if shown > 0 %}
+    <h2 class="sec-h"><span>{{ t.more_today }}</span></h2>
+    <div class="stories">{{ more }}</div>
+    {%- endif %}
+  </footer>
+</article>
+</div>

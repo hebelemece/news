@@ -1,0 +1,21 @@
+{%- assign t = site.data.i18n[include.lang] -%}{%- assign items = site.posts | where: "lang", include.lang -%}<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>{{ t.masthead | xml_escape }}</title>
+  <link>{{ t.home_url | absolute_url }}</link>
+  <atom:link href="{{ t.feed_url | absolute_url }}" rel="self" type="application/rss+xml"/>
+  <description>{{ t.description | xml_escape }}</description>
+  <language>{{ include.lang }}</language>
+  {%- if items.first %}<lastBuildDate>{{ items.first.date | date_to_rfc822 }}</lastBuildDate>{% endif %}
+  {%- for p in items limit: 40 %}
+  <item>
+    <title>{{ p.title | xml_escape }}</title>
+    <link>{{ p.url | absolute_url }}</link>
+    <guid isPermaLink="true">{{ p.url | absolute_url }}</guid>
+    <pubDate>{{ p.date | date_to_rfc822 }}</pubDate>
+    <category>{{ t.cats[p.category].name | xml_escape }}</category>
+    <description>{{ p.description | xml_escape }}</description>
+  </item>
+  {%- endfor %}
+</channel>
+</rss>

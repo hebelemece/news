@@ -1,0 +1,46 @@
+name: Build site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build with Jekyll (same versions as GitHub Pages)
+        run: bundle exec jekyll build --strict_front_matter
+
+      - name: Every story has both languages, a category, sources and an image
+        run: |
+          fail=0
+          for f in _posts/*/*.md; do
+            fm=$(awk '/^---$/{n++; next} n==1' "$f")
+            for key in title description ref category tldr image sources; do
+              echo "$fm" | grep -q "^$key:" || { echo "::error file=$f::missing '$key'"; fail=1; }
+            done
+            cat=$(echo "$fm" | sed -n 's/^category: *//p')
+            case "$cat" in ai|tech|cars|agenda) ;; *) echo "::error file=$f::category must be ai, tech, cars or agenda"; fail=1;; esac
+            img=$(echo "$fm" | sed -n 's/^image: *\///p')
+            [ -f "$img" ] || { echo "::error file=$f::image $img not found"; fail=1; }
+            n=$(echo "$fm" | grep -c '^  - name:')
+            [ "$n" -ge 2 ] || { echo "::error file=$f::needs at least 2 sources"; fail=1; }
+          done
+          for ref in $(grep -h '^ref:' _posts/*/*.md | sort | uniq -c | awk '$1!=2{print $2}'); do
+            echo "::error::ref '$ref' does not have exactly one English and one Turkish story"; fail=1
+          done
+          exit $fail

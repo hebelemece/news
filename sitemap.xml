@@ -1,0 +1,30 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- assign newest = site.posts.first.date | default: site.time -%}
+{%- assign pages = site.pages | where_exp: "p", "p.alt" -%}
+{%- for p in pages %}
+  {%- assign en = p.url -%}{%- assign tr = p.alt -%}{%- if p.lang == "tr" -%}{%- assign en = p.alt -%}{%- assign tr = p.url -%}{%- endif %}
+  <url>
+    <loc>{{ p.url | absolute_url }}</loc>
+    <lastmod>{{ newest | date: "%Y-%m-%d" }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ en | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{ tr | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ en | absolute_url }}"/>
+  </url>
+{%- endfor %}
+{%- for p in site.posts %}
+  {%- assign pair = site.posts | where: "ref", p.ref | where_exp: "q", "q.lang != p.lang" | first %}
+  <url>
+    <loc>{{ p.url | absolute_url }}</loc>
+    <lastmod>{{ p.updated | default: p.date | date: "%Y-%m-%d" }}</lastmod>
+    {%- if pair %}{%- if p.lang == "en" -%}{%- assign en = p.url -%}{%- assign tr = pair.url -%}{%- else -%}{%- assign en = pair.url -%}{%- assign tr = p.url -%}{%- endif %}
+    <xhtml:link rel="alternate" hreflang="en" href="{{ en | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{{ tr | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ en | absolute_url }}"/>
+    {%- endif %}
+  </url>
+{%- endfor %}
+</urlset>

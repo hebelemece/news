@@ -1,0 +1,34 @@
+# news.ufukozdemir.dev — built by GitHub Pages (Jekyll 3.10, github-pages gem 232).
+title: Ufuk Daily
+url: https://news.ufukozdemir.dev
+baseurl: ""
+timezone: Europe/Istanbul
+# Stories go live when their PR is merged, so a morning timestamp must not hide them.
+future: true
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+
+# Issue No. 1 is this day; every later day's issue number counts from here.
+launch: 2026-12-13
+
+exclude:
+  - docs
+  - tools
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - .github
+
+defaults:
+  - scope: { path: "_posts/en", type: posts }
+    values: { lang: en, layout: post, permalink: "/:year/:month/:day/:title/" }
+  - scope: { path: "_posts/tr", type: posts }
+    values: { lang: tr, layout: post, permalink: "/tr/:year/:month/:day/:title/" }

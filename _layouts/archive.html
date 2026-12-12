@@ -1,0 +1,20 @@
+---
+layout: base
+---
+{%- include vars.html -%}
+{%- assign days = lang_posts | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" -%}
+<div class="wrap first">
+  <header class="box sec-hero s-tech">
+    <p class="crumbs"><a href="{{ t.home_url }}">{{ t.front_page }}</a></p>
+    <h1 class="disp">{{ t.archive }}</h1>
+    <p>{{ t.archive_lead }}</p>
+  </header>
+  <div class="issues all">
+    {%- for d in days %}
+    <section class="issue box">
+      <h2><span class="no">{{ t.issue }} {% include issue-no.html date=d.name %}</span> {% include date.html date=d.name day=true %}</h2>
+      <ul>{% for p in d.items %}<li>{% include kicker.html cat=p.category %}<a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+    </section>
+    {%- endfor %}
+  </div>
+</div>

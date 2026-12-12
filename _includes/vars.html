@@ -1,0 +1,20 @@
+{%- comment -%} Per-page variables; every layout includes this first. {%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign other = t.other -%}
+{%- assign lang_posts = site.posts | where: "lang", lang -%}
+{%- assign is_post = false -%}{%- if page.layout == "post" -%}{%- assign is_post = true -%}{%- endif -%}
+{%- assign pair = nil -%}
+{%- if is_post and page.ref -%}{%- assign pair = site.posts | where: "ref", page.ref | where: "lang", other | first -%}{%- endif -%}
+{%- if is_post -%}
+  {%- if pair -%}{%- assign alt_url = pair.url -%}{%- else -%}{%- assign alt_url = site.data.i18n[other].home_url -%}{%- endif -%}
+{%- else -%}
+  {%- assign alt_url = page.alt | default: site.data.i18n[other].home_url -%}
+{%- endif -%}
+{%- assign url_en = nil -%}{%- assign url_tr = nil -%}
+{%- if is_post and pair -%}
+  {%- if lang == "en" -%}{%- assign url_en = page.url -%}{%- assign url_tr = pair.url -%}{%- else -%}{%- assign url_tr = page.url -%}{%- assign url_en = pair.url -%}{%- endif -%}
+{%- elsif page.alt -%}
+  {%- if lang == "en" -%}{%- assign url_en = page.url -%}{%- assign url_tr = page.alt -%}{%- else -%}{%- assign url_tr = page.url -%}{%- assign url_en = page.alt -%}{%- endif -%}
+{%- endif -%}
+{%- assign launch_s = site.launch | date: "%Y-%m-%d" | date: "%s" | plus: 0 -%}

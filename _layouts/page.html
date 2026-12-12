@@ -1,0 +1,16 @@
+---
+layout: base
+---
+{%- include vars.html -%}
+<div class="wrap first">
+<article class="article">
+  <header class="box post-head s-{{ page.color | default: 'agenda' }}">
+    <p class="crumbs"><a href="{{ t.home_url }}">{{ t.front_page }}</a></p>
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {%- if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="prose">
+{{ content }}
+  </div>
+</article>
+</div>

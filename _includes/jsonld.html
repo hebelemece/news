@@ -1,0 +1,21 @@
+{%- assign _person = '{"@type":"Person","name":"Ufuk Özdemir","url":"https://ufukozdemir.dev/","sameAs":["https://www.linkedin.com/in/ufuko/","https://twitter.com/ufukblog","https://www.instagram.com/ufukozdemir/"]}' -%}
+{%- if is_post %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle",
+ "headline":{{ page.title | jsonify }},
+ "description":{{ page.description | jsonify }},
+ "inLanguage":"{{ lang }}",
+ "datePublished":"{{ page.date | date_to_xmlschema }}",
+ "dateModified":"{{ page.updated | default: page.date | date_to_xmlschema }}",
+ "articleSection":{{ t.cats[page.category].name | jsonify }},
+ "image":["{{ og_image }}"],
+ "mainEntityOfPage":"{{ page.url | absolute_url }}",
+ "author":{{ _person }},
+ "publisher":{"@type":"Organization","name":{{ t.masthead | jsonify }},"url":"{{ t.home_url | absolute_url }}","logo":{"@type":"ImageObject","url":"{{ '/apple-touch-icon.png' | absolute_url }}"}},
+ "citation":[{% for s in page.sources %}{{ s.url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+{%- else %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":{{ t.masthead | jsonify }},"url":"{{ t.home_url | absolute_url }}","inLanguage":"{{ lang }}","description":{{ t.description | jsonify }},"publisher":{{ _person }}}
+</script>
+{%- endif %}

@@ -1,0 +1,4 @@
+{%- comment -%} "13 December 2026" / "13 Aralık 2026"; with include.day also the weekday. {%- endcomment -%}
+{%- assign _m = include.date | date: "%-m" | minus: 1 -%}{%- assign _w = include.date | date: "%w" | plus: 0 -%}
+{%- if include.day -%}{{ t.days[_w] }}, {% endif -%}
+{%- if lang == "en" -%}{{ t.months[_m] }} {{ include.date | date: "%-d, %Y" }}{%- else -%}{{ include.date | date: "%-d" }} {{ t.months[_m] }} {{ include.date | date: "%Y" }}{%- endif -%}

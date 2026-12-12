@@ -1,0 +1,27 @@
+---
+layout: base
+---
+{%- include vars.html -%}
+{%- assign c = t.cats[page.cat] -%}
+{%- assign items = lang_posts | where: "category", page.cat -%}
+<div class="wrap first">
+  <header class="box sec-hero s-{{ page.cat }}">
+    <p class="crumbs"><a href="{{ t.home_url }}">{{ t.front_page }}</a></p>
+    <h1 class="disp">{{ c.name }}</h1>
+    <p>{{ page.description }}</p>
+    <p class="count">{{ items.size }} {{ t.stories }}</p>
+  </header>
+  {%- if items.size > 0 %}
+  <div class="stories list">
+    {%- for p in items %}
+    <article class="story box s-{{ p.category }}">
+      <div class="band"><time datetime="{{ p.date | date_to_xmlschema }}">{% include date.html date=p.date %}</time><span class="time">{% include reading-time.html content=p.content %}</span></div>
+      <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+      <p>{{ p.description }}</p>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <p class="box empty">{{ t.no_stories }}</p>
+  {%- endif %}
+</div>

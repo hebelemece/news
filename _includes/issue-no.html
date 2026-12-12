@@ -1,0 +1,2 @@
+{%- comment -%} Issue number for include.date (No. 1 = site.launch). {%- endcomment -%}
+{%- assign _d = include.date | date: "%Y-%m-%d" | date: "%s" | plus: 0 -%}{{ _d | minus: launch_s | divided_by: 86400 | plus: 1 }}

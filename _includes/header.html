@@ -1,0 +1,14 @@
+<div class="topbar"><div class="wrap">
+  <header class="box bar">
+    <a class="logo" href="{{ t.home_url }}"><span class="dot" aria-hidden="true"></span>{{ t.masthead | upcase }}</a>
+    <nav class="cats" aria-label="{{ t.nav_label }}">
+      {%- for c in t.cats %}
+      <a class="btn c-{{ c[0] }}{% if page.cat == c[0] or page.category == c[0] %} on{% endif %}" href="{{ c[1].url }}"{% if page.cat == c[0] %} aria-current="page"{% endif %}>{{ c[1].name }}</a>
+      {%- endfor %}
+    </nav>
+    <span class="tools">
+      <a class="btn icon" id="lang" href="{{ alt_url }}" hreflang="{{ other }}" lang="{{ other }}" title="{{ t.other_name }}" data-lang="{{ other }}">{{ other | upcase }}</a>
+      <button class="btn icon" id="theme" type="button" aria-label="Dark theme">☾</button>
+    </span>
+  </header>
+</div></div>

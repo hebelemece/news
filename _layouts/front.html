@@ -1,0 +1,75 @@
+---
+layout: base
+---
+{%- include vars.html -%}
+{%- assign latest = lang_posts.first -%}
+{%- if latest -%}{%- assign today_key = latest.date | date: "%Y-%m-%d" -%}{%- else -%}{%- assign today_key = site.time | date: "%Y-%m-%d" -%}{%- endif -%}
+{%- assign today = "" | split: "" -%}{%- assign lead = nil -%}
+{%- for p in lang_posts -%}{%- assign k = p.date | date: "%Y-%m-%d" -%}{%- if k == today_key -%}{%- assign today = today | push: p -%}{%- if p.lead and lead == nil -%}{%- assign lead = p -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- if lead == nil -%}{%- assign lead = today.first -%}{%- endif -%}
+{%- comment -%} Lead story first in the brief, the rest in file order. {%- endcomment -%}
+{%- assign brief = "" | split: "" | push: lead -%}{%- for p in today -%}{%- if p.url != lead.url -%}{%- assign brief = brief | push: p -%}{%- endif -%}{%- endfor -%}
+<div class="wrap first">
+  <section class="mast box" aria-label="{{ t.masthead }}">
+    <div class="m-issue"><span>{{ t.issue }}</span><b>{% include issue-no.html date=today_key %}</b></div>
+    <div class="m-title">
+      <p class="m-site">news.ufukozdemir.dev</p>
+      <h1 class="disp">{{ t.masthead }}</h1>
+    </div>
+    {%- assign _mi = today_key | date: "%-m" | minus: 1 -%}{%- assign _wi = today_key | date: "%w" | plus: 0 -%}
+    <div class="m-date"><time datetime="{{ today_key }}"><span class="cal-m">{{ t.months[_mi] }} {{ today_key | date: "%Y" }}</span><span class="cal-d">{{ today_key | date: "%-d" }}</span><span class="cal-w">{{ t.days[_wi] }}</span></time><span>ANKARA</span></div>
+    <p class="m-tag">{{ t.tagline }}</p>
+  </section>
+
+  {%- if today.size > 0 %}
+  <div class="ticker" aria-label="{{ t.ticker_label }}"><div>
+    {%- for r in (1..2) %}{% for p in brief %}<a href="{{ p.url }}" tabindex="{% if r == 2 %}-1{% else %}0{% endif %}"{% if r == 2 %} aria-hidden="true"{% endif %}><i class="k-{{ p.category }}">{{ t.cats[p.category].name }}</i>{{ p.title }}</a>{% endfor %}{% endfor %}
+  </div></div>
+
+  <div class="front">
+    <article class="lead box s-{{ lead.category }}">
+      <p class="lead-k"><span class="stamp">{{ t.lead_kicker }}</span>{% include kicker.html cat=lead.category %}</p>
+      <h2 class="lead-h"><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+      <p class="lead-d">{{ lead.description }}</p>
+      {%- if lead.points %}
+      <ul class="lead-p">{% for x in lead.points %}<li>{{ x }}</li>{% endfor %}</ul>
+      {%- endif %}
+      <p class="lead-m">{% include reading-time.html content=lead.content %} · <a href="{{ lead.url }}">{% if lang == 'tr' %}Haberi oku{% else %}Read the story{% endif %} →</a></p>
+    </article>
+
+    <aside class="brief box">
+      <h2 class="brief-h">{{ t.today_brief }}</h2>
+      <ol>
+        {%- for p in brief %}
+        <li><a href="{{ p.url }}"><i class="k-{{ p.category }}">{{ t.cats[p.category].name }}</i><span>{{ p.tldr | default: p.title }}</span></a></li>
+        {%- endfor %}
+      </ol>
+    </aside>
+  </div>
+
+  {%- assign rest = today | where_exp: "p", "p.url != lead.url" -%}
+  {%- if rest.size > 0 %}
+  <h2 class="sec-h"><span>{{ t.more_today }}</span></h2>
+  <div class="stories">
+    {%- for p in rest %}{% include story-card.html post=p %}{% endfor %}
+  </div>
+  {%- endif %}
+  {%- else %}
+  <p class="box empty">{{ t.no_stories }}</p>
+  {%- endif %}
+
+  {%- assign older = "" | split: "" -%}{%- for p in lang_posts -%}{%- assign k = p.date | date: "%Y-%m-%d" -%}{%- if k != today_key -%}{%- assign older = older | push: p -%}{%- endif -%}{%- endfor -%}
+  {%- assign days = older | group_by_exp: "p", "p.date | date: '%Y-%m-%d'" -%}
+  {%- if days.size > 0 %}
+  <h2 class="sec-h"><span>{{ t.earlier }}</span></h2>
+  <div class="issues">
+    {%- for d in days limit: 6 %}
+    <section class="issue box">
+      <h3><span class="no">{{ t.issue }} {% include issue-no.html date=d.name %}</span> {% include date.html date=d.name day=true %}</h3>
+      <ul>{% for p in d.items %}<li>{% include kicker.html cat=p.category %}<a href="{{ p.url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+    </section>
+    {%- endfor %}
+  </div>
+  <p class="more"><a class="btn y" href="{{ t.archive_url }}">{{ t.archive }} →</a></p>
+  {%- endif %}
+</div>

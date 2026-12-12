@@ -1,0 +1,16 @@
+<div class="wrap foot">
+  <footer class="box">
+    <div class="f-brand">
+      <a class="logo" href="{{ t.home_url }}">{{ t.masthead | upcase }}</a>
+      <p>{{ t.tagline }}</p>
+    </div>
+    <nav class="f-links" aria-label="{{ t.nav_label }}">
+      {%- for c in t.cats %}<a href="{{ c[1].url }}">{{ c[1].name }}</a>{% endfor %}
+      <a href="{{ t.archive_url }}">{{ t.archive }}</a>
+      <a href="{{ t.about_url }}">{{ t.about }}</a>
+      <a href="{{ t.feed_url }}">{{ t.rss }}</a>
+      <a href="https://ufukozdemir.dev/">ufukozdemir.dev ↗</a>
+    </nav>
+    <p class="f-copy">{{ t.footer }}</p>
+  </footer>
+</div>

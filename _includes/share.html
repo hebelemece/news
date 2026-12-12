@@ -1,0 +1,8 @@
+{%- assign _u = page.url | absolute_url | url_encode -%}
+<div class="share">
+  <span class="label">{{ t.share }}</span>
+  <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ _u }}" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <a class="btn" href="https://twitter.com/intent/tweet?url={{ _u }}&amp;text={{ page.title | url_encode }}&amp;via=ufukblog" target="_blank" rel="noopener">X ↗</a>
+  <a class="btn" href="https://wa.me/?text={{ page.title | append: ' ' | url_encode }}{{ _u }}" target="_blank" rel="noopener">WhatsApp ↗</a>
+  <button class="btn copy" type="button" data-url="{{ page.url | absolute_url }}">{% if lang == 'tr' %}Linki kopyala{% else %}Copy link{% endif %}</button>
+</div>
