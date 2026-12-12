@@ -215,7 +215,7 @@ main:focus{outline:none}
   .bar{flex-wrap:wrap}.cats{order:3;margin-left:0;width:100%;overflow-x:auto;padding:2px 4px 6px}
   .tools{margin-left:auto}
   .mast{grid-template-columns:1fr auto;gap:18px}
-  .m-issue{position:absolute;right:16px;top:-22px;width:76px;height:76px}.m-issue b{font-size:30px}
+  .m-issue{position:absolute;right:196px;top:-22px;width:76px;height:76px}.m-issue b{font-size:30px}
   .m-title{grid-column:1/2}
   .issues{grid-template-columns:1fr}
   .foot footer{grid-template-columns:1fr}.f-links{justify-content:flex-start}
