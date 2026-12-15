@@ -34,6 +34,9 @@ sources:
   - name: bne IntelliNews
     title: "Half of Armenians oppose US-backed TRIPP route, IRI poll shows"
     url: https://www.intellinews.com/half-of-armenians-oppose-us-backed-tripp-route-iri-poll-shows/
+  - name: Horizon Weekly
+    title: "TRIPP expands to include Turkey and Central Asian states as key concerns for Armenia remain unresolved"
+    url: https://horizonweekly.ca/en/tripp-expands-to-include-turkey-and-central-asian-states-as-key-concerns-for-armenia-remain-unresolved/
 ---
 
 Türkiye, Zengezur Koridoru olarak da bilinen Trump Yolu projesine destek veren bildirgeyi imzaladı. 15 Aralık’ta Miami’de atılan imzalarla, ABD, Azerbaycan ve Ermenistan’ın yürüttüğü girişime Türkiye, Kazakistan ve Özbekistan da katıldı. Metin bir inşaat sözleşmesi değil, siyasi bir niyet beyanı niteliğinde.
@@ -69,6 +72,6 @@ Ancak iki temel konu açık. Azerbaycan ile Ermenistan’ın Ağustos 2025’te 
 
 ## Sırada ne var
 
-Takvim konusunda anlatımlar farklı. Trump hattın 2027’de tamamlanacağını söylüyor. JAMnews ise Ermenistan’daki demiryolu bölümünde inşaatın 2027’de başlamasının planlandığını yazıyor. Bildirge bu farkı gidermiyor.
+Takvim konusunda anlatımlar farklı. Trump hattın 2027’de açılacağını söylüyor. JAMnews ise Ermenistan’daki demiryolu bölümünde inşaatın 2027’de başlamasının planlandığını yazıyor. Bildirge bu farkı gidermiyor.
 
 İzlenecek başlıklar: inşaat takvimi ve finansman, Türkiye’nin projedeki somut rolü, Ermenistan’da 2027’de beklenen anayasa referandumu ve kara sınırının açılıp açılmayacağı.

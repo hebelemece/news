@@ -34,6 +34,9 @@ sources:
   - name: bne IntelliNews
     title: "Half of Armenians oppose US-backed TRIPP route, IRI poll shows"
     url: https://www.intellinews.com/half-of-armenians-oppose-us-backed-tripp-route-iri-poll-shows/
+  - name: Horizon Weekly
+    title: "TRIPP expands to include Turkey and Central Asian states as key concerns for Armenia remain unresolved"
+    url: https://horizonweekly.ca/en/tripp-expands-to-include-turkey-and-central-asian-states-as-key-concerns-for-armenia-remain-unresolved/
 ---
 
 Türkiye has signed a declaration backing the Trump Route, the project also known as the Zangezur corridor. With the signatures in Miami on December 15, Türkiye, Kazakhstan and Uzbekistan joined an initiative run until now by the US, Azerbaijan and Armenia. The text is a political statement of intent, not a construction contract.
@@ -69,6 +72,6 @@ Two basic issues remain open. The peace treaty that Azerbaijan and Armenia initi
 
 ## What comes next
 
-Accounts of the timetable differ. Trump says the route will be completed in 2027. JAMnews reports that construction of the Armenian railway section is scheduled to begin in 2027. The declaration does not settle the difference.
+Accounts of the timetable differ. Trump says the route will open in 2027. JAMnews reports that construction of the Armenian railway section is scheduled to begin in 2027. The declaration does not settle the difference.
 
 Things to watch: a construction schedule and financing, Türkiye’s concrete role, the constitutional referendum expected in Armenia in 2027, and whether the land border opens.
