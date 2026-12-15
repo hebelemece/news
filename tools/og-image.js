@@ -13,10 +13,10 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
-const COLORS = { ai: '#22d3a0', tech: '#ffd60a', cars: '#3866f0', agenda: '#ff5c8a', economy: '#ff8a3d', security: '#a98bff', science: '#5ce1e6', games: '#c5f23a' };
+const COLORS = { ai: '#22d3a0', tech: '#ffd60a', cars: '#3866f0', agenda: '#ff5c8a', economy: '#ff8a3d', security: '#a98bff', science: '#5ce1e6', games: '#c5f23a', dev: '#ff6b4a', startups: '#19b3a6', mobile: '#9cc5ff', energy: '#e3b23c' };
 const NAMES = {
-  en: { ai: 'AI', tech: 'Tech', cars: 'Cars', agenda: 'Agenda', economy: 'Economy', security: 'Security', science: 'Science', games: 'Games', paper: 'Ufuk Daily', no: 'No.' },
-  tr: { ai: 'Yapay Zekâ', tech: 'Teknoloji', cars: 'Otomobil', agenda: 'Gündem', economy: 'Ekonomi', security: 'Siber Güvenlik', science: 'Bilim', games: 'Oyun', paper: 'Ufuk Günlük', no: 'Sayı' },
+  en: { ai: 'AI', tech: 'Tech', cars: 'Cars', agenda: 'Agenda', economy: 'Economy', security: 'Security', science: 'Science', games: 'Games', dev: 'Dev', startups: 'Startups', mobile: 'Mobile', energy: 'Energy', paper: 'Ufuk Daily', no: 'No.' },
+  tr: { ai: 'Yapay Zekâ', tech: 'Teknoloji', cars: 'Otomobil', agenda: 'Gündem', economy: 'Ekonomi', security: 'Siber Güvenlik', science: 'Bilim', games: 'Oyun', dev: 'Yazılım', startups: 'Girişim', mobile: 'Mobil', energy: 'Enerji', paper: 'Ufuk Günlük', no: 'Sayı' },
 };
 const MONTHS = {
   en: ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -99,7 +99,7 @@ function siteHtml() {
   .cal i{display:block;height:26px;background:#ffd60a;border-bottom:4px dashed #141210}
   .cal b{display:block;font-family:"Archivo Black";font-size:62px;line-height:1.3}.cal span{display:block;font-weight:700;font-size:24px;padding-bottom:10px}
   </style></head><body>
-  <div class="mast box"><div class="site">news.ufukozdemir.dev</div><h1>Ufuk Daily</h1><p class="tag">Eight desks. Every morning. TR and EN.</p></div>
+  <div class="mast box"><div class="site">news.ufukozdemir.dev</div><h1>Ufuk Daily</h1><p class="tag">Every morning. TR and EN.</p></div>
   <div class="cal"><i></i><span>TR / EN</span><b>07:00</b><span>every morning</span></div>
   <div class="row">${['ai','tech','cars','economy','security','science','games','agenda'].map(k=>`<div class="c box" style="background:${COLORS[k]};${k==='cars'?'color:#fff':''}">${NAMES.en[k]}</div>`).join('')}</div></body></html>`;
 }

@@ -1,7 +1,7 @@
 /* news.ufukozdemir.dev — same tokens as ufukozdemir.dev, newspaper layout. */
 :root{
   --bg:#fff8e1;--fg:#141210;--line:#141210;--card:#fff;--dot:rgba(20,18,16,.85);--ink:#141210;--muted:rgba(20,18,16,.68);
-  --y:#ffd60a;--p:#ff5c8a;--b:#3866f0;--g:#22d3a0;--o:#ff8a3d;--v:#a98bff;--cy:#5ce1e6;--l:#c5f23a;
+  --y:#ffd60a;--p:#ff5c8a;--b:#3866f0;--g:#22d3a0;--o:#ff8a3d;--v:#a98bff;--cy:#5ce1e6;--l:#c5f23a;--co:#ff6b4a;--te:#19b3a6;--sk:#9cc5ff;--mu:#e3b23c;
   --disp:"Archivo Black","Arial Black",Impact,sans-serif;--body:"Space Grotesk",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
   color-scheme:light;
 }
@@ -26,6 +26,7 @@ main:focus{outline:none}
 /* Category colours: one place. Coloured surfaces always take dark ink. */
 .s-ai,.k-ai,.c-ai.on{--c:var(--g)}.s-tech,.k-tech,.c-tech.on{--c:var(--y)}.s-cars,.k-cars,.c-cars.on{--c:var(--b)}.s-agenda,.k-agenda,.c-agenda.on{--c:var(--p)}
 .s-economy,.k-economy,.c-economy.on{--c:var(--o)}.s-security,.k-security,.c-security.on{--c:var(--v)}.s-science,.k-science,.c-science.on{--c:var(--cy)}.s-games,.k-games,.c-games.on{--c:var(--l)}
+.s-dev,.k-dev,.c-dev.on{--c:var(--co)}.s-startups,.k-startups,.c-startups.on{--c:var(--te)}.s-mobile,.k-mobile,.c-mobile.on{--c:var(--sk)}.s-energy,.k-energy,.c-energy.on{--c:var(--mu)}
 
 /* Buttons */
 .btn{display:inline-block;white-space:nowrap;padding:7px 15px;border:3px solid var(--line);border-radius:99px;text-decoration:none;font:700 15px/1.5 var(--body);background:var(--card);color:var(--fg);box-shadow:3px 3px 0 var(--line);transition:transform .12s,box-shadow .12s;cursor:pointer}
@@ -248,3 +249,5 @@ main:focus{outline:none}
   .logo{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ticker>div{white-space:normal}}
+
+@media(min-width:901px){.cats{flex-wrap:wrap;overflow:visible}.cats .btn{padding:6px 12px;font-size:14.5px}}

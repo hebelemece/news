@@ -8,7 +8,7 @@ description: "Ufuk Günlük nedir, her sayı nasıl hazırlanır ve hangi kurall
 color: tech
 ---
 
-Ufuk Günlük, Ankara'da yaşayan backend geliştirici [Ufuk Özdemir](https://ufukozdemir.dev/tr/)'in küçük sabah gazetesi. Her gün sekiz masanın her birinden bir haber yayınlar: **Yapay Zekâ**, **Teknoloji**, **Otomobil**, **Ekonomi**, **Siber Güvenlik**, **Bilim**, **Oyun** ve **Gündem**. Aynı haberleri Türkçe ve İngilizce yayınlar.
+Ufuk Günlük, Ankara'da yaşayan backend geliştirici [Ufuk Özdemir](https://ufukozdemir.dev/tr/)'in küçük sabah gazetesi. Her gün on iki masanın her birinden bir haber yayınlar: **Gündem**, **Ekonomi**, **Yapay Zekâ**, **Teknoloji**, **Yazılım**, **Siber Güvenlik**, **Mobil**, **Girişim**, **Otomobil**, **Enerji**, **Bilim** ve **Oyun**. Yalnızca Türkiye’nin değil, dünyanın en önemli haberlerini takip eder. Aynı haberleri Türkçe ve İngilizce yayınlar.
 
 ## Bir sayı nasıl hazırlanır
 

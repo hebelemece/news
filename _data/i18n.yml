@@ -10,9 +10,9 @@ en:
   feed_url: /feed.xml
   skip: Skip to content
   masthead: Ufuk Daily
-  tagline: AI, tech, cars, economy, security, science, games and the day's agenda. Every morning, in two languages, with sources.
-  title: Ufuk Daily — a daily paper on AI, tech, cars, economy, security, science and games
-  description: A short, sourced daily paper by Ufuk Özdemir. AI, technology, cars, economy, cybersecurity, science, games and the day's agenda, every morning in English and Turkish.
+  tagline: "From AI to the economy, from code to cars: the world's day and Türkiye's. Every morning, in two languages, with sources."
+  title: Ufuk Daily — the world's day in AI, tech, software, economy, cars and more
+  description: A short, sourced daily paper by Ufuk Özdemir. Twelve desks from AI, software and security to the economy, energy, cars and the day's agenda, every morning in English and Turkish.
   issue: No.
   today_brief: Today in brief
   more_count: N more stories in this issue
@@ -52,8 +52,12 @@ en:
     economy: { name: Economy, long: Economy and money, url: /economy/ }
     ai: { name: AI, long: Artificial intelligence, url: /ai/ }
     tech: { name: Tech, long: Technology, url: /tech/ }
+    dev: { name: Dev, long: Software and developers, url: /dev/ }
     security: { name: Security, long: Cybersecurity, url: /security/ }
+    mobile: { name: Mobile, long: Phones and devices, url: /mobile/ }
+    startups: { name: Startups, long: Startups and funding, url: /startups/ }
     cars: { name: Cars, long: Cars and mobility, url: /cars/ }
+    energy: { name: Energy, long: Energy and climate, url: /energy/ }
     science: { name: Science, long: Science and space, url: /science/ }
     games: { name: Games, long: Video games, url: /games/ }
 
@@ -68,9 +72,9 @@ tr:
   feed_url: /tr/feed.xml
   skip: İçeriğe geç
   masthead: Ufuk Günlük
-  tagline: Yapay zekâ, teknoloji, otomobil, ekonomi, siber güvenlik, bilim, oyun ve gündem. Her sabah, iki dilde, kaynaklarıyla.
-  title: Ufuk Günlük — yapay zekâ, teknoloji, otomobil, ekonomi, güvenlik, bilim ve oyun
-  description: Ufuk Özdemir'in kısa ve kaynaklı günlük gazetesi. Yapay zekâ, teknoloji, otomobil, ekonomi, siber güvenlik, bilim, oyun ve gündem; her sabah Türkçe ve İngilizce.
+  tagline: "Yapay zekâdan ekonomiye, yazılımdan otomobile: dünyanın ve Türkiye’nin günü. Her sabah, iki dilde, kaynaklarıyla."
+  title: Ufuk Günlük — yapay zekâ, teknoloji, yazılım, ekonomi, otomobil ve daha fazlası
+  description: Ufuk Özdemir'in kısa ve kaynaklı günlük gazetesi. Yapay zekâ, yazılım ve siber güvenlikten ekonomiye, enerjiye, otomobile ve gündeme on iki masa; her sabah Türkçe ve İngilizce.
   issue: Sayı
   today_brief: Bugün kısaca
   more_count: Bu sayıda N haber daha
@@ -110,7 +114,11 @@ tr:
     economy: { name: Ekonomi, long: Ekonomi ve para, url: /tr/ekonomi/ }
     ai: { name: Yapay Zekâ, long: Yapay zekâ, url: /tr/yapay-zeka/ }
     tech: { name: Teknoloji, long: Teknoloji, url: /tr/teknoloji/ }
+    dev: { name: Yazılım, long: Yazılım ve geliştiriciler, url: /tr/yazilim/ }
     security: { name: Siber Güvenlik, long: Siber güvenlik, url: /tr/siber-guvenlik/ }
+    mobile: { name: Mobil, long: Telefonlar ve cihazlar, url: /tr/mobil/ }
+    startups: { name: Girişim, long: Girişimler ve yatırımlar, url: /tr/girisim/ }
     cars: { name: Otomobil, long: Otomobil ve ulaşım, url: /tr/otomobil/ }
+    energy: { name: Enerji, long: Enerji ve iklim, url: /tr/enerji/ }
     science: { name: Bilim, long: Bilim ve uzay, url: /tr/bilim/ }
     games: { name: Oyun, long: Video oyunları, url: /tr/oyun/ }
