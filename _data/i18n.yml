@@ -21,6 +21,7 @@ en:
   breaking: New development
   updated_at: Updated
   more_today: Also in this issue
+  more_desk: "More from the DESK desk"
   earlier: Earlier issues
   archive: Archive
   archive_title: Archive — Ufuk Daily
@@ -83,6 +84,7 @@ tr:
   breaking: Yeni gelişme
   updated_at: Güncellendi
   more_today: Bu sayıda ayrıca
+  more_desk: "DESK masasından daha fazlası"
   earlier: Önceki sayılar
   archive: Arşiv
   archive_title: Arşiv — Ufuk Günlük

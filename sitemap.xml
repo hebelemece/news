@@ -2,7 +2,7 @@
 layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 {%- assign newest = site.posts.first.date | default: site.time -%}
 {%- assign pages = site.pages | where_exp: "p", "p.alt" -%}
 {%- for p in pages %}
@@ -19,7 +19,10 @@ layout: null
   {%- assign pair = site.posts | where: "ref", p.ref | where_exp: "q", "q.lang != p.lang" | first %}
   <url>
     <loc>{{ p.url | absolute_url }}</loc>
-    <lastmod>{{ p.updated | default: p.date | date: "%Y-%m-%d" }}</lastmod>
+    <lastmod>{{ p.updated | default: p.date | date_to_xmlschema }}</lastmod>
+    {%- if p.image %}
+    <image:image><image:loc>{{ p.image | absolute_url }}</image:loc></image:image>
+    {%- endif %}
     {%- if pair %}{%- if p.lang == "en" -%}{%- assign en = p.url -%}{%- assign tr = pair.url -%}{%- else -%}{%- assign en = pair.url -%}{%- assign tr = p.url -%}{%- endif %}
     <xhtml:link rel="alternate" hreflang="en" href="{{ en | absolute_url }}"/>
     <xhtml:link rel="alternate" hreflang="tr" href="{{ tr | absolute_url }}"/>

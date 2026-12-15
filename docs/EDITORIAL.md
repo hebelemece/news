@@ -79,6 +79,20 @@ Use typographic quotes and apostrophes in front matter (“ ” ’), not straig
 - No fake urgency ("son dakika", "breaking", "şok"), no exclamation marks in headlines, no emojis.
 - Dates: "13 Aralık" / "December 13". Money: "14,5 milyar dolar" / "$14.5 billion". Lira: "28.075,50 TL" / "28,075.50 lira".
 
+## Search and discovery (how readers find a story)
+
+Most readers will come from Google Search, Google News, Discover, Bing and Yandex, not from the front page. Write so that a person searching for the news finds it, without ever bending the facts.
+
+- **Headline:** put the thing people search for first: the named entity and the concrete fact ("Merkez Bankası faizi yüzde 36'da sabit tuttu", "Asgari ücret 2027: komisyon ikinci kez toplandı"), not a teaser. Keep it under ~70 characters so it is not cut in results. No question headlines unless the question is the news; no clickbait.
+- **Turkish slug:** 3–6 words of the terms Turkish readers actually type (e.g. `asgari-ucret-2027-ikinci-toplanti`), ASCII, no stop words.
+- **Description:** the first sentence answers who/what/when with the main search term in it; the second says why it matters. This is the snippet Google shows.
+- **Opening paragraph:** names the main entity and the key number in the first two sentences.
+- **Internal links:** when an earlier story on the site covers the same topic, link it once in the text (e.g. "13 Aralık'taki toplantıda…"). Use the site path (`/tr/2026/12/13/...`). Never more than two internal links per story.
+- **Follow-ups:** when a story we already ran develops, write the new story as its own piece and link the earlier one; do not silently rewrite the old one (corrections still go into the old one as described below).
+- **Timely evergreen terms:** prefer stories that answer what many people are searching for that day in Türkiye (prices, rates, deadlines, rule changes, outages, launches). These bring search traffic for days.
+- **Quality over volume:** a thin story hurts the whole site in Google. If a desk only has a weak story, skip it.
+- Never stuff keywords, never repeat the headline in the body for search, never write for search engines at the expense of the reader.
+
 ## Copyright and accuracy
 
 - Write from scratch. Never copy sentences from sources. At most one short quote (under 15 words) per source, in quotation marks, credited.

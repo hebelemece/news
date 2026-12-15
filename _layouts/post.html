@@ -48,6 +48,14 @@ layout: base
     <h2 class="sec-h"><span>{{ t.more_today }}</span></h2>
     <div class="stories">{{ more }}</div>
     {%- endif %}
+    {%- comment -%} Earlier stories from the same desk: readers stay, crawlers find older pages. {%- endcomment -%}
+    {%- assign desk = lang_posts | where: "category", page.category | where_exp: "p", "p.url != page.url" -%}
+    {%- assign dshown = 0 -%}
+    {%- capture deskmore -%}{%- for p in desk -%}{%- assign k = p.date | date: "%Y-%m-%d" -%}{%- if k != day_key and dshown < 3 -%}{%- assign dshown = dshown | plus: 1 -%}{% include story-card.html post=p %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+    {%- if dshown > 0 %}
+    <h2 class="sec-h"><span><a href="{{ c.url }}">{{ t.more_desk | replace: "DESK", c.name }} →</a></span></h2>
+    <div class="stories">{{ deskmore }}</div>
+    {%- endif %}
   </footer>
 </article>
 </div>
