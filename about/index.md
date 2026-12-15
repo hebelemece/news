@@ -8,7 +8,7 @@ description: "What Ufuk Daily is, how each issue is made, and the rules it keeps
 color: tech
 ---
 
-Ufuk Daily is a small morning paper by [Ufuk Özdemir](https://ufukozdemir.dev/), a backend developer in Ankara. Every day it runs one story from each of eight desks: **AI**, **Tech**, **Cars**, **Economy**, **Security**, **Science**, **Games** and **the Agenda**. It runs the same stories in English and Turkish.
+Ufuk Daily is a small morning paper by [Ufuk Özdemir](https://ufukozdemir.dev/), a backend developer in Ankara. Every day it runs one story from each of twelve desks: **the Agenda**, **Economy**, **AI**, **Tech**, **Dev**, **Security**, **Mobile**, **Startups**, **Cars**, **Energy**, **Science** and **Games**. It follows the biggest stories worldwide, not only in Türkiye. It runs the same stories in English and Turkish.
 
 ## How an issue is made
 

@@ -6,14 +6,27 @@ This is the rulebook for every issue. The daily scheduled run follows it step by
 
 - Site: https://news.ufukozdemir.dev (EN at `/`, TR at `/tr/`). Repo: `hebelemece/news`, GitHub Pages from `main`.
 - Owner and editor: Ufuk Özdemir (https://ufukozdemir.dev). Readers are mostly Turkish developers and tech-curious people.
-- Eight desks (`category:`): `ai` (Yapay Zekâ), `tech` (Teknoloji), `cars` (Otomobil), `economy` (Ekonomi), `security` (Siber Güvenlik), `science` (Bilim), `games` (Oyun), `agenda` (Gündem).
+- Twelve desks (`category:`), with what each covers:
+  - `agenda` (Gündem): the day's main news in Türkiye and the world: politics, diplomacy, disasters, society. Facts only, no sides.
+  - `economy` (Ekonomi): central banks, inflation, currencies, markets, wages, taxes, prices. No investment advice.
+  - `ai` (Yapay Zekâ): models, AI companies, AI policy and safety.
+  - `tech` (Teknoloji): the tech industry and big tech companies: deals, chips, regulation, outages, platforms. Phone and device launches go to `mobile`.
+  - `dev` (Yazılım): languages, frameworks and runtimes (.NET, Python, JS…), developer tools, GitHub, open source, coding agents.
+  - `security` (Siber Güvenlik): breaches, exploited flaws, ransomware, what defenders should do.
+  - `mobile` (Mobil): phones, tablets, watches, iOS/Android updates, app store rules.
+  - `startups` (Girişim): funding rounds, acquisitions, launches and shutdowns, Turkish startups and the global scene.
+  - `cars` (Otomobil): cars, EVs, charging, the auto industry, car prices and rules in Türkiye.
+  - `energy` (Enerji): electricity and gas prices, renewables, batteries, oil, climate decisions.
+  - `science` (Bilim): science and space.
+  - `games` (Oyun): video games, consoles, studios, the game business.
+- **Global first, Türkiye always:** each desk covers the biggest story of the day *worldwide*, not only what is popular in Türkiye. A story that is a major headline in international outlets (Reuters, AP, Bloomberg, BBC, The Verge, TechCrunch, Ars Technica and similar) must never be skipped because it is not a Turkish topic. When a desk has both a major global story and a major Turkish story, pick the bigger one and mention the other in a sentence if it fits; add a Türkiye angle where one genuinely exists.
 - One issue per day. Issue number is counted from `launch:` in `_config.yml` (No. 1 = 2026-12-13).
 
 ## Daily workflow
 
 1. **Start clean.** Fetch `main`, create branch `issue/YYYY-MM-DD`.
 2. **Scan the last 24–36 hours** (Istanbul time) for each desk. Use several searches per desk; prefer primary sources (company posts, regulators, Resmî Gazete, SEC filings, official statements).
-3. **Pick 8 stories, one per desk.** If a desk truly has nothing worth reading that day, skip it rather than pad it, and say so in the PR. Choose stories that change something for the reader (a decision, a price, a rule, a product, a deadline). Skip: rumours with one source, rewritten press releases, celebrity gossip, crime and accident news, anything already covered in an earlier issue unless there is real news.
+3. **Pick 12 stories, one per desk.** Before choosing, check the day's top international headlines for every desk so that no globally major story is missed. If a desk truly has nothing worth reading that day, skip it rather than pad it, and say so in the PR. Choose stories that change something for the reader (a decision, a price, a rule, a product, a deadline). Skip: rumours with one source, rewritten press releases, celebrity gossip, crime and accident news, anything already covered in an earlier issue unless there is real news.
 4. **Verify.** Every story needs at least 2 independent sources; link the primary source whenever one exists. If sources disagree, say so in the story and say which way you read it.
 5. **Write the Turkish and English versions** (see Style). Same facts, same structure; each should read as if written in that language, not translated.
 6. **Mark one story `lead: true`**: the one with the widest impact for a Turkish reader.
@@ -33,7 +46,7 @@ This is the rulebook for every issue. The daily scheduled run follows it step by
 title: "Headline, under ~75 characters, no clickbait"
 description: "Two sentences: what happened and why it matters. Under ~200 characters."
 ref: short-shared-key
-category: ai            # ai | tech | cars | economy | security | science | games | agenda
+category: ai            # agenda | economy | ai | tech | dev | security | mobile | startups | cars | energy | science | games
 lead: true              # only on one story per day
 date: 2026-12-14 07:00:00 +0300
 image: /assets/og/<ref>-<lang>.png
@@ -75,11 +88,11 @@ Use typographic quotes and apostrophes in front matter (“ ” ’), not straig
 
 ## New developments during the day
 
-Between morning issues a separate run checks every two hours for a major development on any desk and, if there is one, publishes a story right away.
+Between morning issues a separate run checks every two hours, in Türkiye and worldwide, for a major development on any desk and, if there is one, publishes a story right away.
 
 **What counts as major** (all of these must hold):
 - It happened or was confirmed in the last few hours and is not already covered on the site.
-- Most readers of that desk would want to know today, not tomorrow: e.g. a central bank rate decision or a sharp currency move, a major outage or actively exploited flaw in widely used software, a flagship AI model release or a major AI safety event, a large earthquake or disaster in Türkiye, a major law or regulation taking effect, an official price change that affects many people, a big game or console launch/delay, a successful or failed major space mission.
+- Most readers of that desk would want to know today, not tomorrow: e.g. a central bank rate decision or a sharp currency move, a major outage or actively exploited flaw in widely used software, a flagship AI model release or a major AI safety event, a large earthquake or disaster in Türkiye, a major law or regulation taking effect, an official price change that affects many people, a big game or console launch/delay, a successful or failed major space mission, a major release or outage in a widely used developer platform, a very large startup deal, a major phone launch, an energy price decision in Türkiye. Global events count the same as Turkish ones.
 - It is confirmed by an official or primary source, or by at least two independent established outlets. Rumours, leaks and single-source reports never qualify.
 
 **Not major:** routine company news, opinion pieces, market noise, sports results, celebrity news, crime stories, anything whose main source is social media.
