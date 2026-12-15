@@ -1,11 +1,16 @@
 {%- assign t = site.data.i18n[include.lang] -%}{%- assign items = site.posts | where: "lang", include.lang -%}<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>{{ t.masthead | xml_escape }}</title>
   <link>{{ t.home_url | absolute_url }}</link>
   <atom:link href="{{ t.feed_url | absolute_url }}" rel="self" type="application/rss+xml"/>
   <description>{{ t.description | xml_escape }}</description>
   <language>{{ include.lang }}</language>
+  <image>
+    <url>{{ '/apple-touch-icon.png' | absolute_url }}</url>
+    <title>{{ t.masthead | xml_escape }}</title>
+    <link>{{ t.home_url | absolute_url }}</link>
+  </image>
   {%- if items.first %}<lastBuildDate>{{ items.first.date | date_to_rfc822 }}</lastBuildDate>{% endif %}
   {%- for p in items limit: 40 %}
   <item>
@@ -13,8 +18,13 @@
     <link>{{ p.url | absolute_url }}</link>
     <guid isPermaLink="true">{{ p.url | absolute_url }}</guid>
     <pubDate>{{ p.date | date_to_rfc822 }}</pubDate>
+    <dc:creator>Ufuk Özdemir</dc:creator>
     <category>{{ t.cats[p.category].name | xml_escape }}</category>
     <description>{{ p.description | xml_escape }}</description>
+    {%- if p.image %}
+    <media:content url="{{ p.image | absolute_url }}" medium="image" type="image/png" width="1200" height="630"/>
+    {%- endif %}
+    <content:encoded><![CDATA[{% if p.image %}<p><img src="{{ p.image | absolute_url }}" alt="" width="1200" height="630"></p>{% endif %}{{ p.content | replace: "]]>", "]]&gt;" }}<p><a href="{{ p.url | absolute_url }}">{{ t.masthead }}</a></p>]]></content:encoded>
   </item>
   {%- endfor %}
 </channel>

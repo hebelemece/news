@@ -1,0 +1,74 @@
+name: Notify search engines (IndexNow)
+
+# After stories land on main, tell Bing, Yandex, Seznam, Naver and the other IndexNow
+# engines which URLs are new or changed, so they crawl them within minutes instead of days.
+# The key file (<key>.txt in the repo root) is public by design: it only proves we own the site.
+
+on:
+  push:
+    branches: [main]
+    paths: ["_posts/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://news.ufukozdemir.dev
+      KEY: c3af87f18a207edb6a583c447d16cba6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: List new and changed story URLs
+        id: urls
+        run: |
+          before="${{ github.event.before }}"
+          if [ -z "$before" ] || ! git cat-file -e "$before^{commit}" 2>/dev/null; then before="HEAD~1"; fi
+          files=$(git diff --name-only --diff-filter=AM "$before" HEAD -- '_posts/en/*.md' '_posts/tr/*.md' || true)
+          : > urls.txt
+          for f in $files; do
+            lang=$(echo "$f" | cut -d/ -f2)
+            base=$(basename "$f" .md)
+            y=${base:0:4}; m=${base:5:2}; d=${base:8:2}; slug=${base:11}
+            prefix=""; [ "$lang" = "tr" ] && prefix="/tr"
+            echo "$SITE$prefix/$y/$m/$d/$slug/" >> urls.txt
+          done
+          if [ -s urls.txt ]; then printf '%s\n' "$SITE/" "$SITE/tr/" >> urls.txt; fi
+          cat urls.txt
+          echo "count=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Wait until GitHub Pages serves the new stories
+        if: steps.urls.outputs.count != '0'
+        run: |
+          first=$(head -1 urls.txt)
+          for i in $(seq 1 40); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$first" || true)
+            echo "try $i: $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 15
+          done
+          echo "::warning::$first still not live after 10 minutes; pinging anyway"
+
+      - name: Ping IndexNow
+        if: steps.urls.outputs.count != '0'
+        run: |
+          body=$(python3 - <<'PY'
+          import json, os
+          urls = [u.strip() for u in open("urls.txt") if u.strip()]
+          print(json.dumps({"host": "news.ufukozdemir.dev", "key": os.environ["KEY"],
+                            "keyLocation": f"{os.environ['SITE']}/{os.environ['KEY']}.txt", "urlList": urls}))
+          PY
+          )
+          code=$(curl -s -o resp.txt -w '%{http_code}' -X POST "https://api.indexnow.org/indexnow" \
+            -H 'Content-Type: application/json; charset=utf-8' --data "$body")
+          echo "IndexNow answered $code"; cat resp.txt || true
+          case "$code" in 200|202) ;; *) echo "::warning::IndexNow returned $code" ;; esac

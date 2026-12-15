@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /news-sitemap.xml
+---
+{%- comment -%}
+  Google News sitemap: only stories from the last two days, as Google asks.
+  The site rebuilds on every merge, so this list stays fresh while issues keep coming.
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+{%- assign cutoff = site.time | date: "%s" | minus: 172800 -%}
+{%- for p in site.posts %}
+  {%- assign ps = p.date | date: "%s" | plus: 0 -%}
+  {%- if ps >= cutoff %}
+  <url>
+    <loc>{{ p.url | absolute_url }}</loc>
+    <news:news>
+      <news:publication>
+        <news:name>{{ site.data.i18n[p.lang].masthead | xml_escape }}</news:name>
+        <news:language>{{ p.lang }}</news:language>
+      </news:publication>
+      <news:publication_date>{{ p.date | date_to_xmlschema }}</news:publication_date>
+      <news:title>{{ p.title | xml_escape }}</news:title>
+    </news:news>
+  </url>
+  {%- endif %}
+{%- endfor %}
+</urlset>
