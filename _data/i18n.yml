@@ -15,6 +15,7 @@ en:
   description: A short, sourced daily paper by Ufuk Özdemir. AI, technology, cars, economy, cybersecurity, science, games and the day's agenda, every morning in English and Turkish.
   issue: No.
   today_brief: Today in brief
+  more_count: N more stories in this issue
   front_page: Front page
   lead_kicker: Lead story
   breaking: New development
@@ -72,6 +73,7 @@ tr:
   description: Ufuk Özdemir'in kısa ve kaynaklı günlük gazetesi. Yapay zekâ, teknoloji, otomobil, ekonomi, siber güvenlik, bilim, oyun ve gündem; her sabah Türkçe ve İngilizce.
   issue: Sayı
   today_brief: Bugün kısaca
+  more_count: Bu sayıda N haber daha
   front_page: Ön sayfa
   lead_kicker: Manşet
   breaking: Yeni gelişme
