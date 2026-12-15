@@ -32,7 +32,7 @@ layout: base
   <div class="front">
     <article class="lead box s-{{ lead.category }}">
       <p class="lead-k">{% if lead.breaking %}<span class="flash">{{ t.breaking }}</span>{% else %}<span class="stamp">{{ t.lead_kicker }}</span>{% endif %}{% include kicker.html cat=lead.category %}</p>
-      <h2 class="lead-h"><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+      <h2 class="lead-h{% if lead.title.size > 55 %} long{% endif %}"><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
       <p class="lead-d">{{ lead.description }}</p>
       {%- if lead.points %}
       <ul class="lead-p">{% for x in lead.points %}<li>{{ x }}</li>{% endfor %}</ul>
@@ -43,16 +43,19 @@ layout: base
     <aside class="brief box">
       <h2 class="brief-h">{{ t.today_brief }}</h2>
       <ol>
-        {%- for p in brief %}
+        {%- for p in brief limit: 5 %}
         <li><a href="{{ p.url }}"><i class="k-{{ p.category }}">{{ t.cats[p.category].name }}</i><span>{{ p.tldr | default: p.title }}</span></a></li>
         {%- endfor %}
       </ol>
+      {%- if brief.size > 5 %}{% assign extra = brief.size | minus: 5 %}
+      <a class="brief-more" href="#bu-sayida">{{ t.more_count | replace: "N", extra }} ↓</a>
+      {%- endif %}
     </aside>
   </div>
 
   {%- assign rest = today | where_exp: "p", "p.url != lead.url" -%}
   {%- if rest.size > 0 %}
-  <h2 class="sec-h"><span>{{ t.more_today }}</span></h2>
+  <h2 class="sec-h" id="bu-sayida"><span>{{ t.more_today }}</span></h2>
   <div class="stories">
     {%- for p in rest %}{% include story-card.html post=p %}{% endfor %}
   </div>
