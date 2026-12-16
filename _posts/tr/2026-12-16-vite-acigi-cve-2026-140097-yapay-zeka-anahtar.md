@@ -19,7 +19,7 @@ sources:
     title: "Exploited: Vite dev server vulnerability used to plant backdoors, grab AI and cloud credentials (CVE-2026-140097)"
     url: https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/
   - name: Lupovis
-    title: "Vite _sw_rpc backdoor: Claude, Codex and Antigravity credentials"
+    title: "A second Vite backdoor: _sw_rpc hides an RPC endpoint inside dev servers and steals Claude Code, Codex and Antigravity logins"
     url: https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity
 ---
 
